@@ -18,9 +18,9 @@ namespace KatalogProduktowADiM
         public int Amount { get; set; }
         public string Category { get; set; } = "";
         //nadpisujemy domyślną metodę ToString, aby zwracała czytelny opis produktu
-        public override string ToString()
-        {
-            return $"{Name} ({Category}): {Price:F2} zł, ilość: {Amount}";
-        }
+        //public override string ToString()
+        //{
+        //    return $"{Name} ({Category}): {Price:F2} zł, ilość: {Amount}";
+        //}
     }
 }

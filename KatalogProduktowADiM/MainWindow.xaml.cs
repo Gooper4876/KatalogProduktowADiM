@@ -18,7 +18,7 @@ namespace KatalogProduktowADiM
     public partial class MainWindow : Window
     {
 
-        ObservableCollection<Product> products = new ObservableCollection<Product>();
+        ObservableCollection<Product> products { get; set; } = new ObservableCollection<Product>();
 
 
         public MainWindow()
@@ -29,7 +29,9 @@ namespace KatalogProduktowADiM
 
             products.Add(new Product { Name = "Laptop", Price = 3500, Amount = 5, Category = "Elektronika" });
             products.Add(new Product { Name = "Koszula", Price = 120, Amount = 10, Category = "Odzież" });
-            ProductList.ItemsSource = products;
+            //ProductList.ItemsSource = products;
+
+            DataContext = this;
         }
 
         private void Calculate(object sender, RoutedEventArgs e)

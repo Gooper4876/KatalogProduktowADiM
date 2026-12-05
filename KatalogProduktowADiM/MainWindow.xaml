@@ -5,13 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogProduktowADiM"
         mc:Ignorable="d"
-        Title="Katalog Produktów" Height="400" Width="400">
+        Title="Katalog Produktów" Height="600" Width="800">
     <Grid Margin="20,20,20,20">
         <Grid.ColumnDefinitions>
             
             <ColumnDefinition Width="Auto" /> <!-- Sections -->
             
             <ColumnDefinition Width="*" /><!-- Inputs -->
+            
+            <ColumnDefinition Width="*" /><!-- Product Info -->
+            
             
         </Grid.ColumnDefinitions>
         
@@ -76,9 +79,39 @@
         <Button x:Name="AddProductButton" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Content="Dodaj produkt" Click="AddProduct"/>
 
 
-        <ListBox x:Name="ProductList" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,0" />
-        
+        <ListBox x:Name="ProductList" ItemsSource="{Binding products}" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,12">
+            <!-- miejsce na szablon wyświetlanych danych -->
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="0,2">
+                        
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                        
+                        <TextBlock>
+                            
+                            <Run Text="{Binding Category}" />
+                            
+                            <Run Text=" - " />
+                            
+                            <Run Text="{Binding Price, StringFormat={}{0:F2} zł}" />
+                            
+                        </TextBlock>
+                        
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
 
         <Button x:Name="RemoveProductButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Content="Usuń produkt" Click="RemoveProduct" />
+
+        <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="10" Margin="20,0,0,0" 
+                    DataContext="{Binding SelectedItem, ElementName=ProductList}">
+            <TextBlock Text="{Binding Name}" FontSize="18" />
+            <TextBlock Text="{Binding Amount, StringFormat=Na stanie {0} szt.}" />
+            <TextBlock Text="{Binding Price, StringFormat=Cena: {0:F2} zł}" />
+        </StackPanel>
+        
+        
     </Grid>
 </Window>
