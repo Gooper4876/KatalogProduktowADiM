@@ -28,25 +28,57 @@
 
             <RowDefinition Height="Auto"/><!-- button :P -->
             
-            <RowDefinition Height="*"/><!-- result -->
+            <RowDefinition Height="Auto"/><!-- result -->
+
+            <RowDefinition Height="Auto"/><!-- add button -->
+
+            <RowDefinition Height="*"/><!-- product list -->
+
+            <RowDefinition Height="Auto"/><!-- remove button -->
+
         </Grid.RowDefinitions>
         
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Nazwa produktu" Margin="0,0,10,0" VerticalAlignment="Center" />
+        
+        
         <TextBox x:Name="NameTextBox" Grid.Row="0" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        
+        
         <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena" VerticalAlignment="Center" />
+        
+        
         <TextBox x:Name="PriceTextBox" Grid.Row="1" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość" VerticalAlignment="Center" />
+        
+        
         <TextBox x:Name="AmountTextBox" Grid.Row="2" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
 
         <TextBlock Grid.Row="3" Grid.Column="0" Text="Kategoria" VerticalAlignment="Center" />
+        
+        
         <ComboBox x:Name="CategoryComboBox" Grid.Row="3" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        
 
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Promocja" VerticalAlignment="Center" />
+        
+        
         <CheckBox x:Name="PromotionCheckBox" Grid.Row="4" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
+        
 
         <Button x:Name="CalcButton" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Oblicz wartość" Click="Calculate"/>
 
-        <TextBlock x:Name="ResultTextBlock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" FontSize="16"/>
+
+        <TextBlock x:Name="ResultTextBlock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" FontSize="16" Margin="0,12,0,12"/>
+
+
+        <Button x:Name="AddProductButton" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Content="Dodaj produkt" Click="AddProduct"/>
+
+
+        <ListBox x:Name="ProductList" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,0" />
+        
+
+        <Button x:Name="RemoveProductButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Content="Usuń produkt" Click="RemoveProduct" />
     </Grid>
 </Window>
