@@ -9,16 +9,17 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using System.Net.Http.Headers;
+
+
 
 namespace KatalogProduktowADiM
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+
     public partial class MainWindow : Window
     {
 
-        ObservableCollection<Product> products { get; set; } = new ObservableCollection<Product>();
+        public ObservableCollection<Product> products { get; set; } = new ObservableCollection<Product>();
 
 
         public MainWindow()
@@ -29,7 +30,13 @@ namespace KatalogProduktowADiM
 
             products.Add(new Product { Name = "Laptop", Price = 3500, Amount = 5, Category = "Elektronika" });
             products.Add(new Product { Name = "Koszula", Price = 120, Amount = 10, Category = "Odzież" });
-            //ProductList.ItemsSource = products;
+            products.Add(new Product { Name = "Słuchawki", Price = 250, Amount = 0, Category = "Elektronika" });
+            products.Add(new Product { Name = "Monitor", Price = 900, Amount = 3, Category = "Elektronika" });
+            products.Add(new Product { Name = "Kurtka", Price = 450, Amount = 2, Category = "Odzież" });
+            products.Add(new Product { Name = "Lalka (powieść)", Price = 39, Amount = 25, Category = "Książki" });
+            products.Add(new Product { Name = "Atlas świata", Price = 89, Amount = 0, Category = "Książki" });
+            products.Add(new Product { Name = "Krzesło biurowe", Price = 650, Amount = 4, Category = "Meble" });
+
 
             DataContext = this;
         }
@@ -83,12 +90,44 @@ namespace KatalogProduktowADiM
         {
             if (ProductList.SelectedItem is Product chosenProduct)
             {
-                products.Remove(chosenProduct);
+                MessageBoxResult result =
+                    MessageBox.Show($"Czy na pewno chcesz usunąć produkt: {chosenProduct.Name}?",
+                    "Potwierdzenie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    products.Remove(chosenProduct);
+                }
             }
             else
             {
                 MessageBox.Show("Nie wybrano produktu do usunięcia.", "Błąd", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+
+        private void ShowSelected(object sender, SelectionChangedEventArgs e)
+        {
+            if (ProductList.SelectedItem is not Product p) return;
+
+
+            NameTextBox.Text = p.Name;
+            PriceTextBox.Text = p.Price.ToString("F2");
+            AmountTextBox.Text = p.Amount.ToString();
+        }
+
+        private void Save(object sender, RoutedEventArgs e)
+        {
+
+            if (ProductList.SelectedItem is not Product p) return;
+
+            if (!double.TryParse(PriceTextBox.Text, out double cena) || cena < 0) return;
+            if (!int.TryParse(AmountTextBox.Text, out int ilosc) || ilosc < 0) return;
+            string nazwa = NameTextBox.Text;
+
+            p.Name = nazwa;
+            p.Price = cena;
+            p.Amount = ilosc;
+            ResultTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Name}";
         }
     }
 }
