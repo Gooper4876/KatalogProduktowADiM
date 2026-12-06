@@ -38,6 +38,27 @@ namespace KatalogProduktowADiM
             products.Add(new Product { Name = "Krzesło biurowe", Price = 650, Amount = 4, Category = "Meble" });
 
 
+            List<Product> tanieProdukty = new List<Product>();
+            foreach (var product in products)
+            {
+                if (product.Price < 100)
+                {
+                    tanieProdukty.Add(product);
+                }
+            }
+
+            var tanieProduktyLinq = products.Where(p => p.Price < 100).ToList();
+
+
+            var tanieProduktyLinqSorted = tanieProduktyLinq.OrderBy(p => p.Price).ToList();
+
+
+            var elektronikaProdukty = products.Where(p => p.Category == "Elektronika").ToList();
+
+
+            var pierwszyProdukt = products.FirstOrDefault(p => p.Category == "Elektronika");
+
+
             DataContext = this;
         }
 
@@ -120,14 +141,43 @@ namespace KatalogProduktowADiM
 
             if (ProductList.SelectedItem is not Product p) return;
 
-            if (!double.TryParse(PriceTextBox.Text, out double cena) || cena < 0) return;
-            if (!int.TryParse(AmountTextBox.Text, out int ilosc) || ilosc < 0) return;
-            string nazwa = NameTextBox.Text;
+            if (!double.TryParse(PriceTextBox.Text, out double price) || price < 0) return;
+            if (!int.TryParse(AmountTextBox.Text, out int amount) || amount < 0) return;
+            string name = NameTextBox.Text;
 
-            p.Name = nazwa;
-            p.Price = cena;
-            p.Amount = ilosc;
+            p.Name = name;
+            p.Price = price;
+            p.Amount = amount;
             ResultTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Name}";
+        }
+
+        private void LinqTest(object sender, RoutedEventArgs e)
+        {
+
+
+            List<Product> missings = products.Where(p => p.Amount == 0).ToList();
+
+
+            List<String> missingName = missings.Select(p => p.Name).ToList();
+
+
+            string lackingInStock = String.Join(", ", missingName);
+
+
+            Product? toy = products.FirstOrDefault(p => p.Category == "Zabawki");
+
+
+            string toyName = toy == null ? "brak" : toy.Name;
+
+            string finalText = String.Empty;
+            finalText += "Braki na stanie: " + lackingInStock + "\n";
+            finalText += "Ilość elektroniki: " + products.Where(p => p.Category == "Elektronika").Count() + "\n";
+            finalText += "Droższe niż 5000 zł: " + products.Any(p => p.Price > 5000) + "\n";
+            finalText += "Pierwsza zabawka: " + toyName + "\n";
+
+            MessageBox.Show(finalText, "Wyniki LINQ", MessageBoxButton.OK, MessageBoxImage.Information);
+
+
         }
     }
 }

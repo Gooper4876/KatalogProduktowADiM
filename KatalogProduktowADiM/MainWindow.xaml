@@ -71,8 +71,9 @@
 
 
         <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
-            <Button x:Name="CalcButton" Content="Oblicz wartość" Click="Calculate" Width="200"/>
-            <Button x:Name="SaveButton" Content="Zapisz" Click="Save" Margin="10,0,0,0" Width="200"/>
+            <Button x:Name="CalcButton" Content="Oblicz wartość" Click="Calculate" Width="100"/>
+            <Button x:Name="SaveButton" Content="Zapisz" Click="Save" Margin="10,0,0,0" Width="100"/>
+            <Button x:Name="TestLinqButton" Content="Test LINQ" Click="LinqTest" Margin="10,0,0,0" Width="100"/>
         </StackPanel>
 
 
